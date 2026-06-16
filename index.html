@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>องค์ประกอบของคอมพิวเตอร์</title>
 
+    <!-- Font Awesome สำหรับไอคอน -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
@@ -12,16 +13,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'ChulaCharas New', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
             display: flex;
             background: #f8fafc;
-            color: #334155;
         }
 
-        /* --- Sidebar กำหนดตามเงื่อนไข --- */
+        /* --- คุณสมบัติ Sidebar --- */
         .sidebar {
             width: 250px;         /* ความกว้าง 250px */
             height: 100vh;        /* ความสูง 100vh */
@@ -32,59 +32,48 @@
             left: 0;
             display: flex;
             flex-direction: column;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
         }
 
         .sidebar h2 {
             text-align: center;
             padding: 25px 20px;
-            background: #0f172a;
+            background: #0f172a; /* สีหัวข้อ Sidebar ให้เข้มกว่าพื้นหลังเล็กน้อย */
             font-size: 1.2rem;
-            letter-spacing: 0.5px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .sidebar ul {
             list-style: none;
-            overflow-y: auto;
         }
 
         .sidebar ul li {
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* --- เมนู (Flexbox & Hover Effect) --- */
+        /* --- คุณสมบัติ เมนู --- */
         .sidebar ul li a {
             display: flex;          /* ใช้ Flexbox */
-            align-items: center;    /* จัดกึ่งกลางแนวตั้ง */
+            align-items: center;    /* จัดให้อยู่กึ่งกลางแนวตั้ง */
             color: #ffffff;         /* ตัวอักษรสีขาว */
             text-decoration: none;
             padding: 15px 20px;
-            gap: 15px;              /* เว้นระยะห่างระหว่าง ไอคอน กับ ข้อความ */
-            transition: all 0.3s ease; /* เอฟเฟกต์การเปลี่ยนผ่าน */
+            transition: all 0.3s ease; /* เอฟเฟกต์การเคลื่อนไหวที่นุ่มนวล */
         }
 
         .sidebar ul li a i {
+            width: 30px;
             font-size: 18px;
-            width: 25px;
-            text-align: center;
-            color: #94a3b8;
-            transition: all 0.3s ease;
         }
 
-        /* Hover Effect เปลี่ยนสีพื้นหลังเมื่อเมาส์ชี้ */
+        /* Hover Effect: เปลี่ยนสีพื้นหลังเมื่อเมาส์ชี้ */
         .sidebar ul li a:hover {
-            background: #334155;    /* เปลี่ยนสีพื้นหลัง */
-            padding-left: 25px;     /* ขยับเมนูไปทางขวาเล็กน้อยเพิ่มลูกเล่น */
+            background: #334155;    /* เปลี่ยนสีพื้นหลังเมื่อ Hover */
+            padding-left: 25px;     /* ลูกเล่นขยับเมนูไปทางขวาเล็กน้อย */
         }
 
-        .sidebar ul li a:hover i {
-            color: #38bdf8;         /* เปลี่ยนสีไอคอนเมื่อ hover */
-        }
-
-        /* --- ส่วนเนื้อหา --- */
+        /* --- คุณสมบัติ ส่วนเนื้อหา --- */
         .content {
-            margin-left: 250px;     /* ดันเนื้อหาหลบ Sidebar */
+            margin-left: 250px;     /* เว้นระยะเท่าความกว้างของ Sidebar */
             padding: 40px;
             width: calc(100% - 250px);
         }
@@ -92,32 +81,37 @@
         /* แสดงหัวข้อเว็บไซต์ */
         .content h1 {
             color: #1E293B;
-            font-size: 2rem;
-            margin-bottom: 15px;
-            border-bottom: 3px solid #38bdf8;
-            padding-bottom: 10px;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
         }
 
         /* แสดงข้อความต้อนรับ */
-        .content .welcome-box {
-            background: white;
+        .welcome-section {
+            background: #ffffff;
             padding: 25px;
             border-radius: 8px;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-top: 20px;
         }
 
-        .content p {
-            font-size: 1.1rem;
-            line-height: 1.6;
+        .welcome-section h3 {
+            color: #0f172a;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .welcome-section p {
             color: #475569;
+            line-height: 1.6;
+            font-size: 1rem;
         }
     </style>
 </head>
 <body>
 
+    <!-- Sidebar -->
     <div class="sidebar">
-        <h2>องค์ประกอบคอมพิวเตอร์</h2>
+        <h2>องค์ประกอบ<br>คอมพิวเตอร์</h2>
         <ul>
             <li><a href="#"><i class="fas fa-house"></i> หน้าแรก</a></li>
             <li><a href="#"><i class="fas fa-microchip"></i> CPU</a></li>
@@ -131,12 +125,15 @@
         </ul>
     </div>
 
+    <!-- ส่วนเนื้อหา (Content) -->
     <div class="content">
+        <!-- แสดงหัวข้อเว็บไซต์ -->
         <h1>วิชาองค์ประกอบของคอมพิวเตอร์</h1>
         
-        <div class="welcome-box">
-            <h3>ยินดีต้อนรับเข้าสู่บทเรียนออนไลน์</h3>
-            <p>เนื้อหาประกอบด้วยหน่วยการเรียนรู้เกี่ยวกับส่วนประกอบต่าง ๆ ของคอมพิวเตอร์ และหลักการทำงานของระบบคอมพิวเตอร์อย่างละเอียด คุณสามารถเลือกศึกษาหัวข้อต่าง ๆ ได้จากเมนูด้านซ้ายมือครับ</p>
+        <!-- แสดงข้อความต้อนรับ -->
+        <div class="welcome-section">
+            <h3>ยินดีต้อนรับเข้าสู่ระบบการเรียนรู้ออนไลน์</h3>
+            <p>เนื้อหาประกอบด้วยหน่วยการเรียนรู้เกี่ยวกับส่วนประกอบต่าง ๆ ของคอมพิวเตอร์และการทำงานของระบบคอมพิวเตอร์ สามารถเลือกหัวข้อบทเรียนที่สนใจได้จากเมนูด้านซ้ายมือ</p>
         </div>
     </div>
 
